@@ -1,0 +1,74 @@
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1 class="m-0">Starter Page</h1>
+        </div><!-- /.col -->
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item active">Starter Page</li>
+          </ol>
+        </div><!-- /.col -->
+      </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </div>
+  <!-- /.content-header -->
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Kategori</h5>
+              <p class="card-text">
+              <a href="<?= base_url('administrator/kategori_controller/tambah_kategori') ?>" class="btn btn-labeled btn-primary">
+                        <i class="fa fa-plus"></i>
+                    </span>
+                    Kategori
+                </a>
+                <div class="card-body">
+                  <?php if ($this->session->flashdata('message')) : ?>
+                    <?= $this->session->flashdata('message') ?>
+                  <?php endif ?>
+                  <table class="table table-bordered table-hover">
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Deskripsi</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+<?php if(!empty($list_kategori)): foreach($list_kategori as $k): ?>
+<tr>
+  <td><?= $no++ ?></td>
+  <td><?= $k['nama_kategori'] ?? $k['nama'] ?? '-' ?></td>
+  <td><?= $k['deskripsi_kategori'] ?? $k['deskripsi'] ?? '-' ?></td>
+  <td>
+    <a href="<?= base_url('administrator/kategori_controller/ubah_kategori/'.($k['id_kategori'] ?? $k['id'])) ?>" class="btn btn-warning btn-sm">Ubah</a>
+    <a href="<?= base_url('administrator/kategori_controller/hapus_kategori/'.($k['id_kategori'] ?? $k['id'])) ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus?')">Hapus</a>
+  </td>
+</tr>
+<?php endforeach; else: ?>
+<tr><td colspan="4">Data kosong, cek phpMyAdmin!</td></tr>
+<?php endif; ?>
+</tbody>
+                  </table>
+                </div>
+              </p>
+            </div>
+          </div>
+
+        </div>
+        <!-- /.col-md-6 -->
+
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
