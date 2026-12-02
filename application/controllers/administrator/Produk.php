@@ -76,4 +76,21 @@ class Produk extends CI_Controller {
         $this->produk_model->delete_gambar($id_gambar);
         redirect('administrator/produk/ubah/'.$id_produk);
     }
+
+    public function hapus($id){
+        $this->load->model('produk_model');
+        
+        // Hapus file fisik gambar di folder uploads/produk
+        $gambar = $this->produk_model->get_gambar($id);
+        foreach($gambar as $g){
+            $path = './uploads/produk/' . $g['nama_gambar'];
+            if(file_exists($path)){
+                unlink($path);
+            }
+        }
+
+        // Hapus data produk dan data gambar di database
+        $this->produk_model->delete($id);
+        redirect('administrator/produk');
+    }
 }

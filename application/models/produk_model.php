@@ -39,4 +39,9 @@ class Produk_model extends CI_Model {
     public function delete_gambar($id_gambar){
         $this->db->delete('produk_gambar',['id_gambar'=>$id_gambar]);
     }
+
+    // Fungsi tambahan untuk update stok saat checkout
+    public function ubah($data, $id){
+        $this->db->where('id_produk', $id)->update('produk', $data);
+    }
 }

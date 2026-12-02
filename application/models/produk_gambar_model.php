@@ -17,6 +17,11 @@ class Produk_gambar_model extends CI_Model {
         }
     }
 
+    // Fungsi tambahan untuk menyesuaikan panggilan dari Pesanan_controller
+    public function get_by_produk_id($produk_id){
+        return $this->get_gambar_by_produk($produk_id);
+    }
+
     public function insert_gambar($data){
         return $this->db->insert('produk_gambar', $data);
     }
